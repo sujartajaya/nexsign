@@ -160,15 +160,19 @@ services:
   # MinIO Compatibility Mode
   # ========================================
 
+
+  # ==========================================
+  # SeaweedFS - S3 Compatible Object Storage
+  # ==========================================
   minio:
-    image: ghcr.io/seaweedfs/minio-compat:latest
+    image: ghcr.io/seaweedfs/minio-compat@sha256:7dc586b4e00e8afc495471b06c704f70abe08ff97229e8b9e263c76c05f7051e
     restart: unless-stopped
 
     command: server /data --console-address ":9001"
 
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?required}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?required}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
 
     ports:
       - "127.0.0.1:${MINIO_API_PORT:-9001}:9000"
@@ -179,6 +183,7 @@ services:
 
     networks:
       - nexsign-network
+
 
 # ==========================================
 # NETWORK
